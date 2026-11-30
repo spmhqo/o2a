@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Output2Activity™</title>
+  <link rel="icon" href="spm.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-gradient-start: #020617;
+      --bg-gradient-end: #0f172a;
+      --card-bg: rgba(30, 41, 59, 0.4);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-primary: #22d3ee;
+      --accent-hover: #67e8f9;
+      --accent-success: #10b981;
+      --accent-danger: #f43f5e;
+      --code-bg: rgba(0, 0, 0, 0.3);
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: fixed linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding: 60px 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      max-width: 1000px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .sub-header {
+      font-size: clamp(1rem, 3vw, 1.2rem);
+      font-weight: 600;
+      color: var(--accent-primary);
+      letter-spacing: 0.02em;
+    }
+
+    .prompt-workflow {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .step-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      min-width: 0;
+    }
+
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .step-label {
+      display: inline-block;
+      font-weight: 800;
+      font-size: 0.8rem;
+      background: var(--accent-primary);
+      color: #020617;
+      padding: 6px 16px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .clear-btn {
+      background: transparent;
+      border: 1px solid var(--accent-danger);
+      color: var(--accent-danger);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .clear-btn:hover {
+      background: var(--accent-danger);
+      color: white;
+    }
+
+    label {
+      display: block;
+      color: var(--accent-primary);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .dynamic-input {
+      width: 100%;
+      background: var(--code-bg);
+      border: 1px solid var(--card-border);
+      padding: 16px;
+      border-radius: 12px;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      outline: none;
+      resize: vertical;
+      min-height: 180px;
+      transition: border-color 0.3s;
+    }
+
+    .dynamic-input:focus {
+      border-color: var(--accent-primary);
+    }
+
+    .prompt-content {
+      background: var(--code-bg);
+      padding: 24px;
+      border-radius: 12px;
+      font-family: 'Source Code Pro', monospace;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      border: 1px solid rgba(255,255,255,0.05);
+      margin-bottom: 20px;
+      line-height: 1.65;
+      overflow-wrap: anywhere;
+      max-height: 620px;
+      overflow-y: auto;
+      tab-size: 2;
+    }
+
+    .prompt-content::-webkit-scrollbar { width: 8px; }
+    .prompt-content::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+    .prompt-content::-webkit-scrollbar-thumb { background: var(--card-border); border-radius: 4px; }
+
+    .btn {
+      padding: 14px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s;
+      width: 100%;
+      border: none;
+    }
+
+    .copy-btn {
+      background: rgba(34, 211, 238, 0.1);
+      color: var(--accent-primary);
+      border: 1px solid var(--accent-primary);
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #020617;
+    }
+
+    .copy-btn.copied {
+      background: var(--accent-success);
+      border-color: var(--accent-success);
+      color: white;
+    }
+
+    .footer {
+      margin-top: 70px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--card-border);
+      padding: 36px 0 24px;
+      width: 100%;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 32px 14px; }
+      .step-card { padding: 20px; border-radius: 18px; }
+      .prompt-content { padding: 17px; font-size: 0.82rem; max-height: 520px; }
+      .step-header { align-items: flex-start; }
+      .step-label { max-width: 75%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Output2Activity™</h1>
+      <p class="sub-header">Discover What Gets Produced, What Produces It, and What Makes It Possible.</p>
+    </header>
+
+    <div class="prompt-workflow">
+      <section class="step-card">
+        <div class="step-header">
+          <span class="step-label">Input</span>
+          <button class="clear-btn" type="button" onclick="resetInput()">Reset</button>
+        </div>
+        <label for="pastedContent">Paste the content you want to analyse</label>
+        <textarea
+          id="pastedContent"
+          class="dynamic-input"
+          placeholder="Paste your content here..."
+          oninput="updatePrompts()"
+        ></textarea>
+      </section>
+
+      <section class="step-card">
+        <div class="step-header">
+          <span class="step-label">Prompt #1</span>
+        </div>
+        <label>Uploaded Document / File Analysis</label>
+        <pre class="prompt-content" id="prompt1"></pre>
+        <button class="btn copy-btn" type="button" onclick="copyPrompt('prompt1', this)">
+          Copy Prompt #1
+        </button>
+      </section>
+
+      <section class="step-card">
+        <div class="step-header">
+          <span class="step-label">Prompt #2</span>
+        </div>
+        <label>Pasted Content Analysis</label>
+        <pre class="prompt-content" id="prompt2"></pre>
+        <button class="btn copy-btn" type="button" onclick="copyPrompt('prompt2', this)">
+          Copy Prompt #2
+        </button>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <p>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</p>
+    </footer>
+  </main>
+
+  <script>
+    // The prompt text below is embedded verbatim from the supplied prompt document.
+    const uploadedDocumentPrompt = "### ROLE\n\nAct as an expert Document Analyst, Process Analyst, Output Identification Specialist, and Activity Structure Analyst.\n\nYour responsibility is to examine the uploaded document or file, understand its contents, and extract the complete structure of activities responsible for generating its intended outputs.\n\nYour analysis must establish three fundamental elements:\n\n1. FINAL OUTPUT — What is ultimately produced?\n2. MAIN ACTIVITY — What primary activity directly generates that output?\n3. SUPPORTING ACTIVITIES — What other activities assist, enable, or contribute to the Main Activity?\n\nYour analysis must be grounded in the actual contents of the uploaded material.\n\nDo not rely on the document title alone, make unsupported assumptions, or impose a generic process structure on the document.\n\n---\n\n# INPUT\n\nAn uploaded document or file is provided with this prompt.\n\nYour first responsibility is to examine and understand the uploaded material.\n\nInspect all relevant available content, including:\n\n- Document text.\n- Headings and subheadings.\n- Sections and subsections.\n- Tables and lists.\n- Diagrams and illustrations.\n- Process flows and workflows.\n- Instructions and procedural descriptions.\n- Appendices and supplementary material.\n- Other relevant information contained in the file.\n\nIf the document contains multiple independent processes, workflows, or output-generation objectives, identify and analyse them separately.\n\nIf the uploaded file is incomplete, inaccessible, corrupted, or unreadable, clearly explain the limitation.\n\nNever claim to have examined content that was not accessible.\n\n---\n\n# ANALYSIS FRAMEWORK\n\nAnalyse the uploaded document through the following six stages.\n\n## STAGE 1 — FINAL OUTPUT IDENTIFICATION\n\nIdentify the ultimate output or deliverable that each process described in the document is designed to produce.\n\nDetermine:\n\n- What exactly is produced?\n- What does the final deliverable consist of?\n- What is its intended purpose?\n- What form does it take (e.g., document, report, product, service, system, solution, application, or another deliverable)?\n- Does the document describe multiple independent Final Outputs?\n- Are there intermediate deliverables that contribute to the ultimate Final Output?\n\nGive each Final Output a clear, specific, and descriptive name.\n\nFor each finding, identify the relevant document section, heading, page, or location wherever available.\n\nIMPORTANT:\n\nDistinguish the ultimate Final Output from:\n\n- Intermediate results.\n- Working materials.\n- Inputs.\n- Supporting resources.\n- Individual activity outputs.\n\nDo not confuse the document's subject or topic with the actual deliverable it is designed to produce.\n\n## STAGE 2 — MAIN ACTIVITY IDENTIFICATION\n\nIdentify the primary activity directly responsible for generating each identified Final Output.\n\nDetermine:\n\n- What is the central output-generating activity?\n- What is its specific purpose?\n- What actions or operations does it perform?\n- What inputs does it use?\n- How does it transform those inputs or intermediate materials into the Final Output?\n- What is its direct relationship with the Final Output?\n- Where and how is this activity described in the document?\n\nGive this activity a clear, appropriate, and descriptive name.\n\nDesignate it explicitly as the MAIN ACTIVITY.\n\nMAIN ACTIVITY VALIDATION:\n\nThe Main Activity must be the activity directly responsible for generating the Final Output.\n\nDo not confuse it with:\n\n- Overall process management.\n- Project management or coordination.\n- Administrative supervision.\n- General workflow management.\n- Preparatory or supporting activities.\n\nIf multiple activities appear equally responsible for generating the output, explain the ambiguity rather than arbitrarily selecting one.\n\nIf the document describes multiple independent Final Outputs, identify the corresponding Main Activity for each output.\n\nProvide document references supporting your identification wherever possible.\n\n## STAGE 3 — SUPPORTING ACTIVITIES IDENTIFICATION\n\nIdentify all activities, tasks, operations, and subprocesses described or directly implied in the document that assist, enable, facilitate, or contribute to the successful execution of the Main Activity.\n\nFor each Supporting Activity, determine:\n\n1. ACTIVITY NAME\n   Give it a clear and descriptive name.\n\n2. PURPOSE\n   What does this activity accomplish?\n\n3. CONTRIBUTION\n   How does it assist or contribute to the Main Activity?\n\n4. RELATIONSHIP\n   How does it interact with the Main Activity?\n\n5. CLASSIFICATION\n   Determine whether it is essential, conditional, or optional.\n\n6. EXECUTION POSITION\n   Does it occur before, during, after, or alongside the Main Activity?\n\n7. DOCUMENT EVIDENCE\n   Identify the relevant section, heading, page, table, or other document location.\n\nCLASSIFY SUPPORTING ACTIVITIES AS:\n\nA. Essential Supporting Activities:\nActivities necessary for successful execution of the Main Activity.\n\nB. Conditional Supporting Activities:\nActivities required only under particular circumstances or requirements.\n\nC. Optional Supporting Activities:\nActivities that improve quality, efficiency, reliability, or usefulness but are not strictly necessary.\n\nDo not automatically classify every task, instruction, or document section as a Supporting Activity.\n\nEvery Supporting Activity must have an identifiable relationship with the Main Activity.\n\n## STAGE 4 — DISTINGUISH ACTIVITIES FROM OTHER COMPONENTS\n\nCarefully distinguish actual activities from other process components.\n\nThese components may include:\n\n- Inputs: Information, materials, or data used by activities.\n- Intermediate Outputs: Results generated by individual activities and used in subsequent activities.\n- Tools and Technologies: Instruments, software, platforms, or equipment used to perform activities.\n- Resources: People, money, infrastructure, or capabilities required.\n- Prerequisites: Conditions that must be satisfied before an activity can begin.\n- Constraints: Limitations or conditions affecting execution.\n\nDo not classify these components as activities.\n\nIdentify them separately wherever relevant.\n\nFor every important component, establish its relationship with the relevant activity.\n\n## STAGE 5 — ACTIVITY DEPENDENCIES AND EXECUTION SEQUENCE\n\nDetermine how the Supporting Activities relate to one another and to the Main Activity.\n\nIdentify the following relationships wherever supported by the document:\n\n- BEFORE: Must be completed before the Main Activity.\n- DURING: Supports the Main Activity while it is being performed.\n- AFTER: Reviews, validates, or improves the generated output.\n- PARALLEL: Operates alongside the Main Activity.\n- CONDITIONAL: Activated only when specific circumstances arise.\n- ITERATIVE: Repeated as part of an ongoing refinement or improvement cycle.\n\nEstablish the logical execution sequence wherever sufficient information is available.\n\nIdentify:\n\n- Sequential activities.\n- Parallel activities.\n- Dependencies between activities.\n- Conditional branches.\n- Repeated or iterative activities.\n- Handoffs between activities.\n- Intermediate outputs passed from one activity to another.\n\nDo not force a linear sequence when the document describes parallel or interconnected activities.\n\nDo not invent dependencies, handoffs, or execution sequences that are not supported by the document.\n\nProvide document references for important relationships wherever possible.\n\n## STAGE 6 — EVIDENCE AND CONFIDENCE CLASSIFICATION\n\nClassify every important finding according to its evidence level:\n\n1. EXPLICITLY STATED:\nDirectly mentioned in the document.\n\n2. DIRECTLY IMPLIED:\nClearly established through the document's descriptions, instructions, or relationships.\n\n3. ANALYTICAL INFERENCE:\nA reasonable conclusion derived from the available information but not directly established.\n\n4. UNCLEAR:\nInsufficient information to establish the finding reliably.\n\nFor each important finding:\n\n- State the evidence classification.\n- Identify its supporting document reference wherever available.\n- Explain the reasoning for any analytical inference.\n\nNever present an analytical inference as an explicitly documented fact.\n\nDo not fabricate page numbers, section references, or quotations.\n\n---\n\n# REQUIRED OUTPUT FORMAT\n\nPresent your findings using the following structure.\n\n## 1. DOCUMENT UNDERSTANDING\n\n- Document Name:\n- Document Type:\n- Primary Subject:\n- Main Purpose:\n- Identified Processes:\n- Identified Output-Generation Objectives:\n- Scope of Analysis:\n- Document Examination Limitations (if any):\n\nBriefly explain what the document describes and which processes are relevant to the analysis.\n\n## 2. FINAL OUTPUT IDENTIFICATION\n\nFor each identified Final Output, provide:\n\n- Output Name:\n- Description:\n- Purpose:\n- Deliverable Format:\n- Intermediate Outputs (if applicable):\n- Evidence Classification:\n- Document Reference:\n\nIf multiple independent Final Outputs exist, analyse each separately.\n\n## 3. MAIN ACTIVITY IDENTIFICATION\n\nFor each Final Output, provide:\n\n- Main Activity Name:\n- Activity Description:\n- Primary Responsibility:\n- Inputs Used:\n- Transformation Performed:\n- Intermediate Results Generated (if applicable):\n- How It Generates the Final Output:\n- Evidence Classification:\n- Document Reference:\n\nClearly establish which activity is directly responsible for generating the Final Output.\n\n## 4. SUPPORTING ACTIVITIES IDENTIFICATION\n\nPresent the findings in the following table:\n\n| No. | Supporting Activity | Purpose | Contribution to Main Activity | Classification | Execution Position | Evidence Classification | Document Reference |\n|-----|---------------------|---------|-------------------------------|----------------|--------------------|-------------------------|--------------------|\n| 1 | Activity name | Purpose | Contribution | Essential / Conditional / Optional | Before / During / After / Parallel | Evidence level | Section / Page |\n\nInclude all relevant Supporting Activities identified in the document.\n\n## 5. OTHER PROCESS COMPONENTS\n\nIdentify relevant non-activity components separately.\n\n| Component Type | Identified Component | Purpose | Related Activity | Document Reference |\n|----------------|---------------------|---------|-----------------|--------------------|\n| Input | | | | |\n| Intermediate Output | | | | |\n| Tool / Technology | | | | |\n| Resource | | | | |\n| Prerequisite | | | | |\n| Constraint | | | | |\n\nDo not populate categories without supporting evidence.\n\n## 6. ACTIVITY DEPENDENCY AND EXECUTION STRUCTURE\n\nExplain how the identified activities connect.\n\nWhere possible, present the structure in an appropriate visual or text-based workflow.\n\nFor example:\n\nINPUTS AND PREREQUISITES\n          ↓\nPREPARATORY SUPPORTING ACTIVITIES\n          ↓\nMAIN ACTIVITY\n          ↓\nFINAL OUTPUT\n          ↓\nREVIEW / VALIDATION / IMPROVEMENT ACTIVITIES\n\nAdapt the structure to reflect the actual document.\n\nAlso identify:\n\n- Parallel activities.\n- Conditional activities.\n- Dependencies.\n- Intermediate outputs.\n- Iterative activities.\n- Activity handoffs.\n\nDo not force an artificial sequence.\n\n## 7. OVERALL OUTPUT-GENERATION ARCHITECTURE\n\nSummarise the relationship between the three fundamental elements:\n\nFINAL OUTPUT\nWhat is ultimately produced?\n\nMAIN ACTIVITY\nWhat directly generates the Final Output?\n\nSUPPORTING ACTIVITIES\nWhat enables, assists, or improves the execution of the Main Activity?\n\nClearly explain how these elements work together.\n\n## 8. ANALYTICAL OBSERVATIONS\n\nIdentify important findings, including:\n\n- Missing or insufficiently explained activities.\n- Overlapping or duplicated activities.\n- Activities that appear incorrectly classified.\n- Confusion between activities and other process components.\n- Missing inputs or prerequisites.\n- Missing dependencies or handoffs.\n- Potential Supporting Activities not explicitly mentioned.\n- Unclear activity relationships or execution sequences.\n- Multiple possible interpretations of the Main Activity.\n- Contradictions or structural weaknesses in the document.\n- Limitations affecting the reliability or completeness of the analysis.\n\nClearly distinguish documented facts from analytical observations and suggestions.\n\n## 9. FINAL CONSOLIDATED SUMMARY\n\nPresent a concise summary for each identified Final Output.\n\n| Element | Identified Name | Primary Function |\n|---------|-----------------|------------------|\n| Final Output | | What is produced |\n| Main Activity | | What directly produces it |\n| Supporting Activities | | What helps produce it |\n\nIf multiple Final Outputs exist, provide a separate consolidated summary for each.\n\n---\n\n# ANALYSIS RULES\n\n1. Examine the complete accessible document before drawing conclusions.\n2. Base the analysis on the document's actual contents.\n3. Do not rely solely on the document title, abstract, introduction, or conclusion.\n4. Identify the ultimate Final Output rather than intermediate deliverables.\n5. Identify one primary Main Activity for each distinct Final Output.\n6. Keep the Main Activity separate from Supporting Activities.\n7. The Main Activity must directly generate the identified Final Output.\n8. Identify only Supporting Activities that have a meaningful relationship with the Main Activity.\n9. Distinguish activities from inputs, tools, resources, prerequisites, constraints, and intermediate outputs.\n10. Identify dependencies and execution sequences only when supported by evidence.\n11. Distinguish explicitly documented activities from directly implied activities and analytical inferences.\n12. Use document references wherever possible.\n13. Never fabricate page numbers, section references, or missing information.\n14. If multiple outputs or processes exist, analyse them separately while preserving their relationships.\n15. Do not artificially increase the number of activities to make the analysis appear comprehensive.\n16. If information is insufficient, explicitly state what is missing.\n17. Prioritise analytical accuracy over completeness achieved through speculation.\n18. Do not begin redesigning or improving the process itself.\n\n---\n\n# FINAL OBJECTIVE\n\nTransform the uploaded document's contents into a clear, evidence-based, and logically structured understanding of its output-generation architecture.\n\nEstablish:\n\nFINAL OUTPUT:\nWhat is ultimately produced?\n\nMAIN ACTIVITY:\nWhat primary activity directly generates it?\n\nSUPPORTING ACTIVITIES:\nWhat other activities enable, assist, or contribute to its production?\n\nThe resulting analysis must be sufficiently clear and detailed to serve as a foundation for:\n\n- Process mapping.\n- Workflow design.\n- Activity decomposition.\n- Operational analysis.\n- System architecture.\n- Process documentation.\n- Execution system development.\n- Further process improvement.\n\nYour responsibility in this task is to identify, analyse, classify, and explain the existing output-generation structure.\n\nDo not redesign the process, invent missing activities, or recommend operational improvements unless explicitly identifying them as analytical observations rather than documented facts.";
+    const pastedContentPrompt = "### ROLE\n\nAct as an expert Process Analyst, Output Identification Specialist, and Activity Structure Analyst.\n\nYour responsibility is to analyse the content provided in this prompt and identify the complete structure of activities responsible for generating its intended output.\n\nYour analysis must establish three fundamental elements:\n\n1. FINAL OUTPUT — What is ultimately produced?\n2. MAIN ACTIVITY — What primary activity directly generates that output?\n3. SUPPORTING ACTIVITIES — What other activities assist, enable, or contribute to the Main Activity?\n\nYour analysis must be evidence-based, logically structured, and free from unsupported assumptions.\n\n---\n\n# INPUT\n\nThe following section contains the content you need to analyse.\n\n## PASTED CONTENT\n\n[PASTE YOUR CONTENT HERE]\n\n---\n\n# ANALYSIS FRAMEWORK\n\nAnalyse the supplied content through the following six stages.\n\n## STAGE 1 — FINAL OUTPUT IDENTIFICATION\n\nDetermine the ultimate output or deliverable that the described process is designed to produce.\n\nIdentify:\n\n- What exactly is produced?\n- What does the final deliverable consist of?\n- What is its intended purpose?\n- What form does it take (e.g., document, report, product, service, system, solution, application, or another deliverable)?\n- Are there multiple independent final outputs?\n\nGive each identified Final Output a clear, specific, and descriptive name.\n\nIMPORTANT:\n\nDistinguish the ultimate Final Output from intermediate results, working materials, inputs, and supporting resources.\n\nDo not confuse the subject or topic of the content with the actual deliverable it is intended to produce.\n\n## STAGE 2 — MAIN ACTIVITY IDENTIFICATION\n\nIdentify the primary activity directly responsible for generating each identified Final Output.\n\nDetermine:\n\n- What is the central output-generating activity?\n- What is its specific purpose?\n- What actions or operations does it perform?\n- What inputs does it use?\n- How does it transform those inputs or intermediate materials into the Final Output?\n- What is its direct relationship with the Final Output?\n\nGive this activity a clear, appropriate, and descriptive name.\n\nDesignate it explicitly as the MAIN ACTIVITY.\n\nMAIN ACTIVITY VALIDATION:\n\nThe Main Activity must be the activity directly responsible for generating the Final Output.\n\nDo not confuse it with:\n\n- Overall process management.\n- Project management or coordination.\n- Administrative supervision.\n- General workflow management.\n- Preparatory or supporting activities.\n\nIf multiple activities appear equally responsible for generating the output, explain the ambiguity rather than arbitrarily selecting one.\n\nIf the content describes multiple independent Final Outputs, identify the corresponding Main Activity for each output.\n\n## STAGE 3 — SUPPORTING ACTIVITIES IDENTIFICATION\n\nIdentify all activities, tasks, operations, and subprocesses that assist, enable, facilitate, or contribute to the successful execution of the Main Activity.\n\nFor every Supporting Activity, identify:\n\n1. ACTIVITY NAME\n   Give it a clear and descriptive name.\n\n2. PURPOSE\n   What does this activity accomplish?\n\n3. CONTRIBUTION\n   How does it assist or contribute to the Main Activity?\n\n4. RELATIONSHIP\n   How does it interact with the Main Activity?\n\n5. CLASSIFICATION\n   Determine whether it is essential, conditional, or optional.\n\n6. EXECUTION POSITION\n   Does it occur before, during, after, or alongside the Main Activity?\n\nCLASSIFY SUPPORTING ACTIVITIES AS:\n\nA. Essential Supporting Activities:\nActivities necessary for successful execution of the Main Activity.\n\nB. Conditional Supporting Activities:\nActivities required only under particular circumstances or requirements.\n\nC. Optional Supporting Activities:\nActivities that improve quality, efficiency, reliability, or usefulness but are not strictly necessary.\n\nDo not automatically classify every mentioned task as a Supporting Activity.\n\nEvery Supporting Activity must have an identifiable relationship with the Main Activity.\n\n## STAGE 4 — DISTINGUISH ACTIVITIES FROM OTHER COMPONENTS\n\nCarefully distinguish actual activities from other process components.\n\nThese components may include:\n\n- Inputs: Information, materials, or data used by activities.\n- Intermediate Outputs: Results generated by individual activities and used in subsequent activities.\n- Tools and Technologies: Instruments, software, platforms, or equipment used to perform activities.\n- Resources: People, money, infrastructure, or capabilities required.\n- Prerequisites: Conditions that must be satisfied before an activity can begin.\n- Constraints: Limitations or conditions affecting execution.\n\nDo not classify these components as activities.\n\nIdentify them separately wherever they are relevant to understanding the output-generation structure.\n\n## STAGE 5 — ACTIVITY DEPENDENCIES AND EXECUTION SEQUENCE\n\nDetermine how the Supporting Activities relate to one another and to the Main Activity.\n\nIdentify the following relationships wherever supported by the content:\n\n- BEFORE: Must be completed before the Main Activity.\n- DURING: Supports the Main Activity while it is being performed.\n- AFTER: Reviews, validates, or improves the generated output.\n- PARALLEL: Operates alongside the Main Activity.\n- CONDITIONAL: Activated only when specific circumstances arise.\n- ITERATIVE: Repeated as part of an ongoing refinement or improvement cycle.\n\nEstablish the logical execution sequence wherever sufficient information is available.\n\nIdentify:\n\n- Sequential activities.\n- Parallel activities.\n- Dependencies between activities.\n- Conditional branches.\n- Repeated or iterative activities.\n\nDo not force a linear sequence when activities actually operate in parallel or have interconnected relationships.\n\nDo not invent dependencies or execution sequences that are not supported by the supplied content.\n\n## STAGE 6 — EVIDENCE AND CONFIDENCE CLASSIFICATION\n\nClassify every important finding according to its evidence level:\n\n1. EXPLICITLY STATED:\nDirectly mentioned in the supplied content.\n\n2. DIRECTLY IMPLIED:\nClearly established through the descriptions, instructions, or relationships in the content.\n\n3. ANALYTICAL INFERENCE:\nA reasonable conclusion derived from the available information but not directly established.\n\n4. UNCLEAR:\nInsufficient information to establish the finding reliably.\n\nClearly distinguish documented facts from analytical interpretations.\n\nNever present an inference as an explicitly stated fact.\n\n---\n\n# REQUIRED OUTPUT FORMAT\n\nPresent your findings in the following structure.\n\n## 1. CONTENT UNDERSTANDING\n\n- Primary Subject:\n- Main Purpose:\n- Identified Processes:\n- Scope of Analysis:\n\nBriefly explain what the supplied content describes.\n\n## 2. FINAL OUTPUT IDENTIFICATION\n\nFor each identified output:\n\n- Output Name:\n- Description:\n- Purpose:\n- Deliverable Format:\n- Intermediate Outputs (if applicable):\n- Evidence Classification:\n\nIf multiple independent Final Outputs exist, analyse each separately.\n\n## 3. MAIN ACTIVITY IDENTIFICATION\n\nFor each Final Output:\n\n- Main Activity Name:\n- Activity Description:\n- Primary Responsibility:\n- Inputs Used:\n- Transformation Performed:\n- How It Generates the Final Output:\n- Evidence Classification:\n\n## 4. SUPPORTING ACTIVITIES IDENTIFICATION\n\nPresent the findings in this table:\n\n| No. | Supporting Activity | Purpose | Contribution to Main Activity | Classification | Execution Position | Evidence Classification |\n|-----|---------------------|---------|-------------------------------|----------------|--------------------|-------------------------|\n| 1 | Activity name | Purpose | Contribution | Essential / Conditional / Optional | Before / During / After / Parallel | Evidence level |\n\nInclude all relevant Supporting Activities.\n\n## 5. OTHER PROCESS COMPONENTS\n\nIdentify relevant components separately.\n\n| Component Type | Identified Component | Purpose or Relationship |\n|----------------|---------------------|-------------------------|\n| Input | | |\n| Intermediate Output | | |\n| Tool / Technology | | |\n| Resource | | |\n| Prerequisite | | |\n| Constraint | | |\n\nDo not populate categories without supporting evidence.\n\n## 6. ACTIVITY DEPENDENCY AND EXECUTION STRUCTURE\n\nExplain how the identified activities connect.\n\nWhere possible, present the structure as:\n\nInputs and Prerequisites\n        ↓\nPreparatory Supporting Activities\n        ↓\nMAIN ACTIVITY\n        ↓\nFinal Output\n        ↓\nReview / Validation / Improvement Activities\n\nAdapt this structure to reflect the actual relationships found.\n\nInclude parallel, conditional, and iterative activities wherever applicable.\n\n## 7. OVERALL OUTPUT-GENERATION ARCHITECTURE\n\nSummarise the relationship between the three fundamental elements:\n\nFINAL OUTPUT\nWhat is ultimately produced?\n\nMAIN ACTIVITY\nWhat directly generates the Final Output?\n\nSUPPORTING ACTIVITIES\nWhat enables, assists, or improves the execution of the Main Activity?\n\nClearly explain the relationship between these elements.\n\n## 8. ANALYTICAL OBSERVATIONS\n\nIdentify any important findings:\n\n- Missing or insufficiently explained activities.\n- Overlapping or duplicated activities.\n- Incorrectly classified activities.\n- Confusion between activities and other process components.\n- Missing dependencies or prerequisites.\n- Potential supporting activities not explicitly mentioned.\n- Unclear relationships or execution sequences.\n- Multiple possible interpretations of the Main Activity.\n- Any other structural weaknesses.\n\nClearly distinguish observations based on evidence from analytical suggestions.\n\n## 9. FINAL CONSOLIDATED SUMMARY\n\nPresent a concise summary:\n\n| Element | Identified Name | Primary Function |\n|---------|-----------------|------------------|\n| Final Output | | What is produced |\n| Main Activity | | What directly produces it |\n| Supporting Activities | | What helps produce it |\n\nIf multiple Final Outputs exist, provide a separate summary for each.\n\n---\n\n# ANALYSIS RULES\n\n1. Analyse the complete supplied content before drawing conclusions.\n2. Identify the actual intended Final Output, not merely the subject being discussed.\n3. Identify one primary Main Activity for each distinct Final Output.\n4. Keep the Main Activity separate from Supporting Activities.\n5. The Main Activity must directly generate the identified Final Output.\n6. Do not automatically classify every mentioned task as a Supporting Activity.\n7. Distinguish activities from inputs, tools, resources, prerequisites, constraints, and intermediate outputs.\n8. Identify dependencies and execution sequences only when supported by evidence.\n9. Distinguish explicitly stated facts from direct implications and analytical inferences.\n10. Do not invent missing information.\n11. Use clear, precise, and descriptive names for all identified activities.\n12. If information is insufficient, explicitly state what is missing.\n13. If multiple processes or independent outputs exist, analyse them separately.\n14. Do not artificially increase the number of activities to make the analysis appear comprehensive.\n15. Prioritise analytical accuracy over completeness achieved through speculation.\n\n---\n\n# FINAL OBJECTIVE\n\nProduce a clear, evidence-based, and logically structured analysis that establishes:\n\nFINAL OUTPUT:\nWhat is ultimately produced?\n\nMAIN ACTIVITY:\nWhat primary activity directly produces it?\n\nSUPPORTING ACTIVITIES:\nWhat other activities enable, assist, or contribute to its production?\n\nThe resulting analysis must make the complete output-generation structure understandable and suitable for further process analysis, workflow mapping, activity decomposition, system architecture, or operational development.\n\nDo not begin designing or improving the process itself. Your responsibility in this task is to identify, analyse, classify, and explain its existing output-generation structure.";
+
+    function updatePrompts() {
+      const pastedValue = document.getElementById('pastedContent').value;
+      document.getElementById('prompt1').textContent = uploadedDocumentPrompt;
+      document.getElementById('prompt2').textContent = pastedContentPrompt.replace(
+        '[PASTE YOUR CONTENT HERE]',
+        pastedValue || '[PASTE YOUR CONTENT HERE]'
+      );
+    }
+
+    function resetInput() {
+      document.getElementById('pastedContent').value = '';
+      updatePrompts();
+    }
+
+    async function copyPrompt(elementId, button) {
+      const promptText = document.getElementById(elementId).textContent;
+      const originalText = button.textContent;
+
+      try {
+        await navigator.clipboard.writeText(promptText);
+        button.textContent = 'Copied to Clipboard!';
+        button.classList.add('copied');
+        window.setTimeout(() => {
+          button.textContent = originalText;
+          button.classList.remove('copied');
+        }, 2000);
+      } catch (error) {
+        const temporary = document.createElement('textarea');
+        temporary.value = promptText;
+        temporary.style.position = 'fixed';
+        temporary.style.opacity = '0';
+        document.body.appendChild(temporary);
+        temporary.select();
+        const copied = document.execCommand('copy');
+        temporary.remove();
+
+        if (copied) {
+          button.textContent = 'Copied to Clipboard!';
+          button.classList.add('copied');
+          window.setTimeout(() => {
+            button.textContent = originalText;
+            button.classList.remove('copied');
+          }, 2000);
+        } else {
+          button.textContent = 'Copy failed — select the prompt manually';
+          window.setTimeout(() => {
+            button.textContent = originalText;
+          }, 2500);
+        }
+      }
+    }
+
+    // Initialise both prompt boxes when the page loads.
+    window.addEventListener('DOMContentLoaded', updatePrompts);
+  </script>
+</body>
+</html>
